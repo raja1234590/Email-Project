@@ -1,0 +1,203 @@
+{
+  "info": {
+    "name": "ReachInbox Email Aggregator API",
+    "description": "API collection for testing the ReachInbox Email Aggregator",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Email Search",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/emails/search?q=&page=1&size=20",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "emails", "search"],
+          "query": [
+            {"key": "q", "value": "", "description": "Search query"},
+            {"key": "account", "value": "", "description": "Filter by account"},
+            {"key": "folder", "value": "", "description": "Filter by folder"},
+            {"key": "category", "value": "", "description": "Filter by category"},
+            {"key": "page", "value": "1"},
+            {"key": "size", "value": "20"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Email by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/emails/:id",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "emails", ":id"],
+          "variable": [
+            {"key": "id", "value": "email-id-here"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "List Accounts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/emails/accounts/list",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "emails", "accounts", "list"]
+        }
+      }
+    },
+    {
+      "name": "List Folders",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/emails/folders/list?account=",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "emails", "folders", "list"],
+          "query": [
+            {"key": "account", "value": "", "description": "Optional: filter by account"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Update Email Category",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"category\": \"Interested\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/emails/:id/category",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "emails", ":id", "category"],
+          "variable": [
+            {"key": "id", "value": "email-id-here"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Suggested Reply",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/emails/:id/suggest-reply",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "emails", ":id", "suggest-reply"],
+          "variable": [
+            {"key": "id", "value": "email-id-here"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Add Product Agenda",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content\": \"I am applying for a job position. If the lead is interested, share the meeting booking link: https://cal.com/example\",\n  \"metadata\": {\n    \"type\": \"outreach\",\n    \"priority\": \"high\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/agenda",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "agenda"]
+        }
+      }
+    },
+    {
+      "name": "Get All Product Agenda",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/agenda",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "agenda"]
+        }
+      }
+    },
+    {
+      "name": "Search Similar Agenda",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"job interview technical\",\n  \"limit\": 3\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/agenda/search",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "agenda", "search"]
+        }
+      }
+    }
+  ]
+}
+
+

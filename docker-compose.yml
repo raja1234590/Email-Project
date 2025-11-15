@@ -1,0 +1,40 @@
+services:
+  elasticsearch:
+    image: elasticsearch:8.11.0
+    container_name: email-aggregator-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+    networks:
+      - email-aggregator-network
+
+  # PostgreSQL is OPTIONAL - only needed for Feature 6 (AI reply suggestions with RAG)
+  # Uncomment below if you want to use AI reply suggestions feature
+  # postgres:
+  #   image: postgres:16
+  #   container_name: email-aggregator-postgres
+  #   environment:
+  #     - POSTGRES_USER=emailuser
+  #     - POSTGRES_PASSWORD=emailpass
+  #     - POSTGRES_DB=email_aggregator
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   networks:
+  #     - email-aggregator-network
+
+volumes:
+  elasticsearch_data:
+  # postgres_data:  # Uncomment if using PostgreSQL service above
+
+networks:
+  email-aggregator-network:
+    driver: bridge
+
